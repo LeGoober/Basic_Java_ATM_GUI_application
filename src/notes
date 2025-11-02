@@ -1,0 +1,225 @@
+BUILDING A ATM INTERFACE WITH JAVA
+=========================================================================
+{Project Overview}
+->As much as this project lacks the documentation that comes with these
+tutorials, at first glance it seems as if its a very beneficial project
+due to the amount of classes representing the different aspects of a ATM
+system, thus linking it to my Applications Development Theory module 
+where we need to identify the types of users in the system and the use 
+cases of each user; 
+
+->This is inspiring, as I'll be able to fully document the project and 
+also understand the functionality and dynamics of creating the User/
+Actors in the system and I'll also be able to create UML diagrams and 
+also once I get good at Web Servers, I'll be able to interface the GUI
+with a solid back-end for processing the data;
+    -->This project is comprised of 14 classes(15 including the Read_Me),
+    but the classes are as follows:
+        ->1. ATM.java
+        ->2.ATM_Case_Study.java
+        ->3. Account.java
+        ->4. Account_Factory.java
+        ->5. Account_Iterator.java
+        ->6. Balance_Inquiry.java
+        ->7. Bank_Details.java
+        ->8. Bank_Database.java
+        ->9. Cash_Dispenser.java
+        ->10. Deposit.java
+        ->11. Iterator.java
+        ->12. Keyboard.java
+        ->13. Screen.java
+        ->14. Transaction.java
+->One thing that I picked up while programming the ATM class is that 
+some of the methods and classes don't follow the necessary camel 
+casing that is used for naming methods , variables, etc. so I tried 
+to tweak all of those kinds of 'errors'
+
+->Without further a do, let me start developing this application and 
+creating the documentation, and finally pushing it to GitHub
+->Bonus points will be awarded for creating a UML diagram and 
+learning MySQL to create a solid database and making this a web app
+----------------------------------------------------------------------
+{CLASS 1. ATM.JAVA}
+
+->There is not much documentation for this class besides it being the 
+main class of the whole program, but its well commented code so that 
+makes the understanding of the functionality much easier;
+
+[Step 1: Importing all the necessary packages]
+->So within the Project we import all the standard classes that are 
+used within a Java GUI project, so we import classes from the 
+Abstract Window Toolkit package(also events) and the Java Swing package 
+    they imported:
+    -> a Border_Layout class 
+    -> a Button class(from AWT)
+    -> a Action_Listener interface
+    ->a Action_Event interface
+    -> a JButton
+    -> a JFrame
+I'll just use the asterisk to select all the classes within each
+package
+----------------------------------------------------------------------
+[Step 2: Initializing all the necessary Class Attributes]
+->The main step of any class is recognizing all necessary attributes 
+that we'll be manipulating through the use of the methods and 
+constructors;
+->So most of the attributes are based on the classes we are still yet 
+to create, so this gives us a bunch of erroneous code in the beginning
+but all is well
+    ->The class attributes are as follows:
+    --> private Boolean user_Authenticated;
+     //This checks if the user is authenticated
+    --> private int current_Acc_Number; 
+    //This creates an account number for the user
+    --> private Screen screen; 
+    //This class we still need to create, but this is the ATM screen
+    --> private Keypad keypad; 
+    //This is the ATM Keypad class we need to create
+    --> private Cash_Dispenser cash_Dispenser; 
+    // This is the Cash Dispenser class 
+    --> private Deposit_Slot deposit_Slot; 
+    //this  is the Deposit Slot class
+    --> private Bank_Database bank_Database;
+    //this is the Bank Database class
+    --> private int Admin_Check;
+    // this holds the information of the Admin
+
+    --> private String user_Input = "";
+    //The String above holds all the user interactions with the system
+    --> private int position;
+    //The position refers to the amount of users of the ATM program,
+    it keeps track of all the authenticated users
+
+    -->private static ATM unique_Instance; 
+    //This is a static variable(means its kinda independent from the 
+    class functionality and only runs once instance and this instance
+    allows us to run a new instance of the ATM class once we're done)
+    -->Iterator Users = Bank_Database.create_Iterator();
+    //This is instantiating a Iterator object and passing a 
+    Bank_Database method to create a new Iterator object
+
+    //constants corresponding to main menu options
+    private static final int BALANCE_INQUIRY = 1;
+    private static final int WITHDRAWAL = 2;
+    private static final int DEPOSIT = 3;
+    private static final int EXIT = 4;
+----------------------------------------------------------------------
+[Step 3: Creating the ATM class constructor]
+->After initializing all the necessary imports and the initialization
+of the attributes, we then create the Class Constructor where we 
+initialize the instance variables/attributes
+    ->The constructor takes in no arguments
+----------------------------------------------------------------------
+[Step 4: Creating all the necessary Methods and Classes]
+->I think a cool thing about this class is that it uses a bunch of 
+methods and classes within the class itself in order to facilitate 
+its functionality, I won't go into heavy detail on the methods and 
+classes but I'll definitely note all the classes and methods with a 
+brief explanation of their functionality:
+    ->public void run()
+        : the method above facilitates the running of the ATM by 
+        calling the start_Login() method within itself;
+    ->public void authenticate_User()
+        : this method uses a Boolean value(within the database) to 
+        determine whether a user is an authenticated user of the 
+        system
+    ->private class authenticate implements Action_Listener{}
+        :within the class we just ensure to create an instance that 
+        will authenticate the user through their inputs;
+        : the fact that its a private class means it encapsulates
+        the accessibility
+    ->private class Add_Check implements Action_Listener{}
+        : this class allows the us to add a user into the database
+    ->private class Delete_Check implements Action_Listener{}
+        : this class allows the us to delete a user from the database
+    ->public void create_Menu()
+        : this method creates the GUI for the user to be able to 
+        access the menu of the ATM to select what function they want 
+        to perform through the use of the keypad and other graphical
+        elements;
+        :the actions they're able to perform are
+        <Balance_Check>
+        <Deposit_Check>
+        <Withdraw_Check>
+        <Exit_Check>
+    ->private class Balance_Check{}
+        :this class is one of the objects we called in the create_Menu
+        method to have an object that allows the user to check their 
+        balance;
+        :we also implement the Action_Listener interface to capture
+        the users input on the GUI interface to perform the action
+        (to check balance)
+    ->private class Deposit_Check{}
+        :this class is one of the objects we called in the create_Menu
+        method to have an object that allows the user to check their 
+        balance;
+        :we also implement the Action_Listener interface to capture
+        the users input on the GUI interface to perform the action
+        (to deposit funds)
+    ->private class Withdraw_Check{}
+        :this class is one of the objects we called in the create_Menu
+        method to have an object that allows the user to check their 
+        balance;
+        :we also implement the Action_Listener interface to capture
+        the users input on the GUI interface to perform the action
+        (to withdraw funds)
+    ->private class Exit_Check{}
+        :this class is one of the objects we called in the create_Menu
+        method to have an object that allows the user to check their 
+        balance;
+        :we also implement the Action_Listener interface to capture
+        the users input on the GUI interface to perform the action
+        (to exit the menu)
+    ->public void perform_Transactions()
+        :this method creates a local variable that stores the 
+        transaction that is currently being processed;
+        : and by deducing from the name, this method allows the user
+        to perform the transaction they want to perform
+    ->public class Back_Check implements Action_Listener{}
+        : what the back-check class does is that it allows the user 
+        to back track back to the main menu where they can carry out
+        their interaction;
+    ->private Transaction create_Transaction()
+        : this private method is one that encapsulates the ability
+        for the user to create a new transaction, and this is 
+        important as we don't want any one tampering with the ability
+        to create fraudulent transactions;
+    ->public void create_Admin_GUI()
+        :this method creates a Graphical Interface for the System 
+        Administrators, and it allows for them to login as an Admin
+        to perform their duties;
+    ->public void add_Keypad_Listeners()
+        : this method is crucial in the functioning of all the keypad
+        interactions that the user has with the Main menu, as it
+        facilitates the actions performed to be responsive;
+        : it utilizes two classes to ensure that we either check the 
+        button was pressed(the B_Check class) or we clear the user
+        interaction(the B_Clear class)
+    ->public class B_Clear implements Action_Listener{}
+        : this class is one that facilitates the button click 
+        performed by the user and translates them into the function 
+        they want(i.e. Previous and Next button clicks)
+    ->public class B_Clear implements Action_Listener{}
+        : this class on the other hand clears the Users input fields
+    ->public class Next_Check implements Action_Listener{}
+        : this class is one that states to 'listen to the iterator'
+        pattern, and what this means is that it will create a new 
+        Iterator and assign it to the Iterate_User() method;
+    ->public class Prev_Check implmements Action_Listner{}
+        : this also performs the function of implementing a Action 
+        Listener to create a Iterator pattern, but this uses the 
+        prev_Iterate_Used()method
+    ->public void Iterate_Used()
+        : this is the method used by the Next_Check class to create a
+        new Iterate, and what this does is create a message to the 
+        user;
+        :we check whether the Iterator is up next in the Position, 
+        then we increment its value
+     ->public void prev_Iterate_Used()
+        : this method is similar to the one above, where we take the 
+        position of the user and decrement it, then we pass them a 
+        GUI message
+    ->public static ATM get__Instance()
+        :this static method creates a single instance of the ATM if we 
+        see that the value stored in it is null, or else we return the 
+        value of the unique_Instance
